@@ -115,7 +115,7 @@ export default function CheckoutForm({ methodsBy, defaultEmail, defaultName, not
           )}
           {anySandbox && (
             <p className="notice" style={{ marginTop: 14 }}>
-              <strong>Development mode.</strong> No payment provider keys are configured, so checkout uses a clearly-labelled sandbox gateway. No money moves. Add Stripe, Paystack or Flutterwave keys in <code>.env</code> to go live — the sandbox is disabled in production.
+              <strong>Demo store.</strong> Payments here are simulated by a clearly-labelled sandbox gateway — no money moves and no card or mobile-money details are needed.
             </p>
           )}
         </fieldset>}

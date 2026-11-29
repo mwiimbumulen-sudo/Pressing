@@ -10,5 +10,5 @@ export async function POST(req: Request) {
   if (!isEmail(email)) return Response.json({ error: "Enter a valid email." }, { status: 400 });
   const c = one<any>("SELECT c.id FROM customers c WHERE c.email = ? AND EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.status = 'paid')", email.trim().toLowerCase());
   if (c) await sendEmail(email, "Your Pressing library link", magicLinkEmail(magicLink(c.id)));
-  return Response.json({ ok: true, devOutbox: !config.isProd && !config.email.resendKey });
+  return Response.json({ ok: true, devOutbox: config.devOutbox });
 }

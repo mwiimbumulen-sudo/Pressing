@@ -65,7 +65,7 @@ export default async function AdminOverview() {
             ["Catalogue, moderation & discovery", true, "Publishing, review queue, reports, featured content, categories, search."],
             ["Digital delivery", true, "Signed, expiring download links, ownership checks, per-file limits, refund revocation."],
             ["Commission & earnings ledger", true, "Commission locked per sale; pending vs available balances; payout requests."],
-            ["Card & mobile-money payments", live.length > 0, live.length ? `Live via ${live.join(", ")}.` : config.sandboxPayments ? "Simulated: sandbox gateway (dev only). Add Stripe, Paystack or Flutterwave keys to go live." : "Not configured: add provider keys."],
+            ["Card & mobile-money payments", live.length > 0, live.length ? `Live via ${live.join(", ")}.` : config.sandboxPayments ? `${config.demoMode ? "Simulated: DEMO_MODE sandbox gateway — no money moves." : "Simulated: sandbox gateway (dev only)."} Add Stripe, Paystack or Flutterwave keys to go live.` : "Not configured: add provider keys."],
             ["Artist payout transfers", false, "Simulated: admins mark requests paid. Connect Flutterwave Transfers or Stripe Connect to move money."],
             ["Refunds to the buyer's card", false, "Simulated: refunding here revokes access and earnings; return the money in the provider dashboard."],
             ["Transactional email", !!config.email.resendKey, config.email.resendKey ? "Live via Resend." : "Simulated: written to the dev outbox. Add RESEND_API_KEY."],

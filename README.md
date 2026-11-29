@@ -153,6 +153,19 @@ an email has purchases. If a fan later creates an account, purchases are linked
 only after they prove ownership with a cookie or emailed link, never by matching
 email alone.
 
+## Deploy on Railway
+
+The repo includes a `Dockerfile` (Node 22 + ffmpeg) and `railway.json`, so Railway builds it automatically from GitHub.
+
+1. **Add a volume** to the service, mounted at **`/data`**. It holds the database, uploads and audio; without it, everything is wiped on each deploy.
+2. **Set variables:**
+   * `APP_SECRET`: 32+ random characters (required; the app won't start without it).
+   * `APP_URL`: your public URL, e.g. `https://pressing-production.up.railway.app`.
+   * `DEMO_MODE=true`: for a public demo, turns on the clearly-labelled sandbox checkout and the `/dev/outbox` email viewer. **Remove it** once you add real payment keys.
+   * Optional: `SEED_DEMO=false` to start with an empty marketplace instead of the sample catalogue.
+3. **Networking → Generate Domain**, target port **3000**.
+4. **First boot takes a few minutes:** on an empty volume `scripts/start.sh` synthesises the sample catalogue and seeds the database. Later deploys start in seconds and keep all data.
+
 ## Going to production
 
 1. **Secrets:** set `APP_SECRET` (32+ random bytes) and `APP_URL`. The app refuses to start in production without `APP_SECRET`.

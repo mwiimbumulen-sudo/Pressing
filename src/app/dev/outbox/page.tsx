@@ -8,7 +8,7 @@ export const metadata = { title: "Dev outbox", robots: { index: false } };
 
 // Development-only viewer for emails written to DATA_DIR/outbox.
 export default function Outbox() {
-  if (config.isProd) notFound();
+  if (!config.devOutbox) notFound();
   const dir = path.join(config.dataDir, "outbox");
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).sort().reverse().slice(0, 20) : [];
   const mails = files.map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")));
